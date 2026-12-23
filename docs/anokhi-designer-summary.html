@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Anokhi Designer — Website Project Summary &amp; Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 13mm 11mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.46;
+      color: #3A322B;
+      background-color: #FFFFFF;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #2B241E;
+      font-weight: 500;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .section,
+    .card,
+    .wf-box,
+    .submission-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Header Banner */
+    .doc-header {
+      background-color: #FAF7F2;
+      border: 1px solid #E5D9C9;
+      border-top: 4px solid #9C5A41;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .doc-kicker {
+      font-size: 7.5pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9C5A41;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .doc-title {
+      font-size: 25pt;
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .doc-subtitle {
+      font-size: 10pt;
+      color: #5C5147;
+      margin-bottom: 14px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #E5D9C9;
+    }
+
+    .meta-item__label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #8A7D70;
+      margin-bottom: 2px;
+    }
+
+    .meta-item__value {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #2B241E;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 1px solid #E5D9C9;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13pt;
+      font-style: italic;
+      color: #9C5A41;
+    }
+
+    .section-head h2 {
+      font-size: 14.5pt;
+    }
+
+    p {
+      margin-bottom: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: #FAF7F2;
+      border: 1px solid #E8DDD0;
+      padding: 10px 12px;
+      border-radius: 2px;
+    }
+
+    .card h3 {
+      font-size: 11.5pt;
+      margin-bottom: 5px;
+      color: #2B241E;
+    }
+
+    ul.clean-list {
+      padding-left: 15px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.3pt;
+      margin-top: 2px;
+    }
+
+    th {
+      text-align: left;
+      background-color: #F2EBE0;
+      color: #2B241E;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 5px 8px;
+      border: 1px solid #E2D5C5;
+    }
+
+    td {
+      padding: 5px 8px;
+      border: 1px solid #EAE0D3;
+      vertical-align: top;
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-block: 6px 8px;
+    }
+
+    .swatch {
+      border: 1px solid #E2D5C5;
+      background: #FFFFFF;
+      padding: 5px;
+    }
+
+    .swatch__color {
+      height: 22px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .swatch__name {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: #2B241E;
+    }
+
+    .swatch__hex {
+      font-size: 7.2pt;
+      color: #8A7D70;
+      font-family: Consolas, monospace;
+    }
+
+    /* Wireframe Cards */
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+    .wireframe-grid--two {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 9px;
+    }
+
+    .wf-box {
+      border: 1px solid #D9CCBC;
+      background-color: #FFFDF9;
+      padding: 7px 8px;
+    }
+
+    .wf-title {
+      font-size: 7.2pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9C5A41;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .wf-title span {
+      color: #8A7D70;
+      font-weight: 400;
+      font-size: 6.5pt;
+    }
+
+    .wf-svg {
+      width: 100%;
+      max-height: 215px;
+      height: auto;
+      display: block;
+      border: 1px solid #E6DACB;
+      background: #FAF7F2;
+    }
+
+    .wireframe-grid--two .wf-svg {
+      max-height: 155px;
+    }
+
+    .wf-notes {
+      margin-top: 4px;
+      font-size: 7.1pt;
+      line-height: 1.35;
+      color: #5C5147;
+    }
+
+    .sitemap-box {
+      background-color: #FAF7F2;
+      border: 1px solid #E5D9C9;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+    }
+
+    .submission-box {
+      background-color: #F2EBE0;
+      border: 1px solid #D9CCBC;
+      padding: 8px 12px;
+      margin-top: 6px;
+    }
+
+    .submission-row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 8px;
+      padding-block: 3px;
+      border-bottom: 1px dashed #CDBEA9;
+      font-size: 7.9pt;
+    }
+
+    .doc-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #E5D9C9;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: #8A7D70;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: BUSINESS BRIEF, GOALS, FEATURES, DESIGN & TOOLS -->
+  <header class="doc-header">
+    <div class="doc-kicker">Local Business Website Assignment &middot; Summary Document</div>
+    <h1 class="doc-title">Anokhi Designer</h1>
+    <p class="doc-subtitle">A contemporary, mobile-friendly boutique showcase website for a local women's ethnic wear store.</p>
+    <div class="meta-grid">
+      <div>
+        <div class="meta-item__label">Business Name</div>
+        <div class="meta-item__value">Anokhi Designer</div>
+      </div>
+      <div>
+        <div class="meta-item__label">Location</div>
+        <div class="meta-item__value">Ahmedi Bazar, Iqbal Complex, Barkatpura</div>
+      </div>
+      <div>
+        <div class="meta-item__label">Contact / WhatsApp</div>
+        <div class="meta-item__value">+91 92950 40404</div>
+      </div>
+      <div>
+        <div class="meta-item__label">Hosting Platform</div>
+        <div class="meta-item__value">GitHub Pages (Static Web)</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Business Brief</h2>
+    </div>
+    <p>
+      <strong>Anokhi Designer</strong> is a local women's ethnic wear boutique situated in <strong>Ahmedi Bazar, Iqbal Complex, Barkatpura</strong>. The boutique curates a balanced selection of women's attire spanning comfortable <strong>daily wear</strong> (handloom cotton kurtis, mulmul dupattas, everyday salwar sets), <strong>festive and occasion ensembles</strong> (Chanderi and Banarasi silk suits, embroidered Anarkalis), <strong>wedding and bridal outfits</strong>, and <strong>unstitched dress materials</strong>.
+    </p>
+    <p>
+      Currently, the boutique relies primarily on walk-in patrons and word-of-mouth referrals. With the business owner's permission, this project creates a refined digital storefront that lets prospective customers browse signature collections, view new arrivals, explore occasion wear photography, and connect directly via an enquiry form or WhatsApp before visiting Iqbal Complex in person.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Website Goals &amp; Target Audience</h2>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Primary Website Goals</h3>
+        <ul class="clean-list">
+          <li><strong>Establish a Premium Digital Presence:</strong> Reflect the calm, curated feel of an in-person Indian fashion boutique rather than a crowded online marketplace.</li>
+          <li><strong>Showcase Collections &amp; New Arrivals:</strong> Organize daily wear, festive wear, bridal ensembles, and dress materials with effortless category filtering.</li>
+          <li><strong>Drive Enquiries &amp; Store Visits:</strong> Make checking availability and planning boutique visits effortless through an interactive enquiry form and direct WhatsApp contact (+91 92950 40404).</li>
+          <li><strong>Ensure Mobile Accessibility:</strong> Deliver a fast, thumb-friendly experience for local shoppers browsing from smartphones.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Target Audience</h3>
+        <ul class="clean-list">
+          <li><strong>Everyday Ethnic Shoppers (Ages 22–50):</strong> Local women looking for breathable cotton kurtis, office-appropriate sets, and unstitched fabrics.</li>
+          <li><strong>Festive &amp; Celebration Buyers:</strong> Patrons preparing for family functions, pujas, Eid, Diwali, and seasonal gatherings.</li>
+          <li><strong>Brides &amp; Wedding Families:</strong> Families seeking curated bridal lehengas, sangeet outfits, and coordinated trousseau wear with personal styling.</li>
+          <li><strong>Local Barkatpura &amp; Nizamabad Patrons:</strong> Nearby customers who prefer previewing new arrivals online before dropping into Ahmedi Bazar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: FEATURES, DESIGN & TECH STACK -->
+  <div class="page-break"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Features Required</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Feature</th>
+          <th style="width: 44%;">Implementation Details</th>
+          <th style="width: 32%;">Business Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Collections &amp; New Arrivals</strong></td>
+          <td>Dedicated catalog page with instant category filtering (All, New Arrivals, Daily Wear, Festive, Bridal, Dress Materials) and an interactive piece-preview modal.</td>
+          <td>Helps visitors quickly locate relevant styles and request stock details for a specific outfit.</td>
+        </tr>
+        <tr>
+          <td><strong>Occasion Wear Gallery</strong></td>
+          <td>Asymmetric editorial lookbook showcasing large fashion photographs with category filters and a click-to-zoom lightbox viewer.</td>
+          <td>Highlights embroidery, fabrics, and draping quality to inspire bridal and festive visits.</td>
+        </tr>
+        <tr>
+          <td><strong>Enquiry Form + WhatsApp</strong></td>
+          <td>Validated enquiry form capturing name, phone, collection interest, preferred visit date, and message, generating a ready-to-send WhatsApp message.</td>
+          <td>Works reliably on static GitHub Pages with zero backend costs while routing leads directly to the owner's phone.</td>
+        </tr>
+        <tr>
+          <td><strong>Floating WhatsApp &amp; Maps</strong></td>
+          <td>Persistent WhatsApp concierge button on all pages, clickable phone number (<code>tel:</code>), boutique hours, and a direct Google Maps directions link.</td>
+          <td>Removes friction between discovering the boutique online and walking into Iqbal Complex.</td>
+        </tr>
+        <tr>
+          <td><strong>Responsive Mobile Layout</strong></td>
+          <td>Fluid CSS Grid layouts, collapsible slide-down mobile navigation drawer, and touch-friendly filter controls tested across desktop and mobile viewports.</td>
+          <td>Matches how most local boutique customers browse links shared via WhatsApp or search.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Design Preferences &amp; Branding Decisions</h2>
+    </div>
+    <p>
+      The visual direction follows a <strong>contemporary Indian boutique aesthetic</strong> inspired by understated editorial lookbooks: warm ivory and beige linen surfaces, generous whitespace, large fashion photography, subtle hover transitions, and muted earthy accents. Per assignment guidelines, <strong>no graphic logo was invented</strong> because the business does not have an existing logo; instead, a clean, spaced editorial serif wordmark (<em>ANOKHI DESIGNER</em>) anchors the brand identity.
+    </p>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch__color" style="background-color: #FAF7F2;"></div>
+        <div class="swatch__name">Warm Ivory</div>
+        <div class="swatch__hex">#FAF7F2 &middot; Canvas</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__color" style="background-color: #F2EBE0;"></div>
+        <div class="swatch__name">Soft Linen</div>
+        <div class="swatch__hex">#F2EBE0 &middot; Sections</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__color" style="background-color: #2B241E;"></div>
+        <div class="swatch__name">Warm Espresso</div>
+        <div class="swatch__hex">#2B241E &middot; Ink</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__color" style="background-color: #9C5A41;"></div>
+        <div class="swatch__name">Muted Clay</div>
+        <div class="swatch__hex">#9C5A41 &middot; Accent</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__color" style="background-color: #AE8B56;"></div>
+        <div class="swatch__name">Antique Gold</div>
+        <div class="swatch__hex">#AE8B56 &middot; Details</div>
+      </div>
+    </div>
+    <p>
+      <strong>Typography:</strong> <em>Cormorant Garamond</em> (editorial display serif for headings and wordmark) paired with <em>Plus Jakarta Sans</em> (crisp geometric sans-serif for navigation, labels, and body copy).
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Tools, Tech Stack &amp; Smart AI Usage</h2>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Development Stack</h3>
+        <ul class="clean-list">
+          <li><strong>HTML5:</strong> Semantic multi-page architecture (<code>index.html</code>, <code>collections.html</code>, <code>gallery.html</code>, <code>about.html</code>, <code>contact.html</code>) for clarity and SEO.</li>
+          <li><strong>CSS3:</strong> Custom properties, CSS Grid/Flexbox, responsive media queries, scroll-reveal motion, and accessible focus states — zero bloated CSS frameworks.</li>
+          <li><strong>Vanilla JavaScript:</strong> Lightweight interactivity for mobile drawer, category filtering, outfit preview lightbox, and WhatsApp-integrated enquiry form.</li>
+          <li><strong>GitHub Pages:</strong> Free, reliable static web hosting directly from the project GitHub repository.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Using AI Thoughtfully</h3>
+        <ul class="clean-list">
+          <li><strong>Design &amp; Code Acceleration:</strong> Assisted in drafting responsive CSS architecture, clean semantic HTML templates, and interactive lightbox/filter scripts.</li>
+          <li><strong>Content &amp; Photography:</strong> Helped craft refined boutique copy and cohesive editorial photography that can be easily swapped for real in-store photographs later.</li>
+          <li><strong>Human Review &amp; Decisions:</strong> Kept all business details accurate (address, phone, offerings), avoided e-commerce clutter, respected the no-invented-logo rule, and verified links and mobile layout manually.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: WIREFRAMES & SUBMISSION CHECKLIST -->
+  <div class="page-break"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Information Architecture &amp; Digital Wireframes</h2>
+    </div>
+    <p>
+      To keep navigation intuitive and uncluttered, the website is organized into five focused pages accessible from a persistent sticky header and mobile drawer. Below is the site structure followed by structural wireframes for each page.
+    </p>
+
+    <!-- Site Map SVG -->
+    <div class="sitemap-box">
+      <div style="font-size: 7.6pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: #9C5A41; margin-bottom: 6px;">Site Map &amp; Navigation Flow</div>
+      <svg viewBox="0 0 740 86" style="width: 100%; height: auto; display: block;">
+        <!-- Root -->
+        <rect x="290" y="4" width="160" height="26" rx="2" fill="#2B241E"/>
+        <text x="370" y="21" text-anchor="middle" fill="#FAF7F2" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">Homepage (index.html)</text>
+        <!-- Connectors -->
+        <line x1="370" y1="30" x2="370" y2="44" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="74" y1="44" x2="666" y2="44" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="74" y1="44" x2="74" y2="56" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="222" y1="44" x2="222" y2="56" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="370" y1="44" x2="370" y2="56" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="518" y1="44" x2="518" y2="56" stroke="#AE8B56" stroke-width="1.2"/>
+        <line x1="666" y1="44" x2="666" y2="56" stroke="#AE8B56" stroke-width="1.2"/>
+        <!-- Children -->
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" text-anchor="middle">
+          <rect x="10" y="56" width="128" height="26" rx="2" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="74" y="72" fill="#2B241E" font-weight="600">Collections</text>
+          <rect x="158" y="56" width="128" height="26" rx="2" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="222" y="72" fill="#2B241E" font-weight="600">Occasion Gallery</text>
+          <rect x="306" y="56" width="128" height="26" rx="2" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="370" y="72" fill="#2B241E" font-weight="600">About Us</text>
+          <rect x="454" y="56" width="128" height="26" rx="2" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="518" y="72" fill="#2B241E" font-weight="600">Contact &amp; Enquiry</text>
+          <rect x="602" y="56" width="128" height="26" rx="2" fill="#2E6F56"/>
+          <text x="666" y="72" fill="#FFFFFF" font-weight="600">WhatsApp Concierge</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Wireframe Row 1: Homepage, Collections, Gallery -->
+    <div class="wireframe-grid">
+      <!-- Homepage WF -->
+      <div class="wf-box">
+        <div class="wf-title">1. Homepage <span>index.html</span></div>
+        <svg class="wf-svg" viewBox="0 0 210 265">
+          <!-- Top Bar & Nav -->
+          <rect x="6" y="6" width="198" height="10" fill="#2B241E"/>
+          <rect x="6" y="18" width="198" height="16" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="14" y="29" font-size="6.5" fill="#2B241E" font-weight="600">ANOKHI DESIGNER</text>
+          <text x="124" y="29" font-size="5.5" fill="#7D7064">Home  Coll.  Gallery  About  Contact</text>
+          <!-- Hero Split -->
+          <rect x="6" y="38" width="94" height="58" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <rect x="14" y="48" width="54" height="5" fill="#9C5A41"/>
+          <rect x="14" y="58" width="76" height="8" fill="#2B241E"/>
+          <rect x="14" y="70" width="68" height="5" fill="#A6998A"/>
+          <rect x="14" y="81" width="36" height="9" fill="#2B241E"/>
+          <rect x="54" y="81" width="36" height="9" fill="#FFFFFF" stroke="#2B241E"/>
+          <rect x="102" y="38" width="102" height="58" fill="#E6DACB" stroke="#D8CBBA"/>
+          <line x1="102" y1="38" x2="204" y2="96" stroke="#C7B8A5" stroke-width="0.8"/>
+          <line x1="204" y1="38" x2="102" y2="96" stroke="#C7B8A5" stroke-width="0.8"/>
+          <text x="153" y="70" text-anchor="middle" font-size="6.5" fill="#5C5147">HERO PHOTO</text>
+          <!-- 3-Col Signature Collections -->
+          <text x="10" y="108" font-size="6.5" fill="#2B241E" font-weight="600">SIGNATURE COLLECTIONS</text>
+          <rect x="6" y="113" width="62" height="44" fill="#E6DACB" stroke="#D8CBBA"/>
+          <rect x="74" y="113" width="62" height="44" fill="#E6DACB" stroke="#D8CBBA"/>
+          <rect x="142" y="113" width="62" height="44" fill="#E6DACB" stroke="#D8CBBA"/>
+          <text x="37" y="138" text-anchor="middle" font-size="5.5" fill="#5C5147">Daily</text>
+          <text x="105" y="138" text-anchor="middle" font-size="5.5" fill="#5C5147">Festive</text>
+          <text x="173" y="138" text-anchor="middle" font-size="5.5" fill="#5C5147">Bridal</text>
+          <!-- New Arrivals Split -->
+          <rect x="6" y="164" width="198" height="42" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <rect x="12" y="170" width="76" height="30" fill="#E2D4C2"/>
+          <text x="50" y="187" text-anchor="middle" font-size="5.5" fill="#5C5147">NEW ARRIVALS</text>
+          <rect x="96" y="172" width="60" height="5" fill="#2B241E"/>
+          <rect x="96" y="181" width="96" height="4" fill="#A6998A"/>
+          <rect x="96" y="189" width="44" height="8" fill="#2B241E"/>
+          <!-- Gallery + CTA + Footer -->
+          <rect x="6" y="212" width="198" height="22" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="105" y="225" text-anchor="middle" font-size="6" fill="#5C5147">OCCASION GALLERY &amp; CLIENT NOTES</text>
+          <rect x="6" y="238" width="198" height="21" fill="#2B241E"/>
+          <text x="105" y="251" text-anchor="middle" font-size="6" fill="#FAF7F2">VISIT BOUTIQUE CTA &amp; FOOTER</text>
+        </svg>
+        <p class="wf-notes">Editorial hero split, 3-column collection overview, new arrivals spotlight, gallery preview, testimonials, and WhatsApp CTA.</p>
+      </div>
+
+      <!-- Collections WF -->
+      <div class="wf-box">
+        <div class="wf-title">2. Collections <span>collections.html</span></div>
+        <svg class="wf-svg" viewBox="0 0 210 265">
+          <rect x="6" y="6" width="198" height="16" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="105" y="17" text-anchor="middle" font-size="6.5" fill="#2B241E" font-weight="600">HEADER NAVIGATION</text>
+          <!-- Page Banner -->
+          <rect x="6" y="26" width="198" height="32" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="105" y="40" text-anchor="middle" font-size="7.5" fill="#2B241E" font-weight="600">Collections &amp; New Arrivals</text>
+          <text x="105" y="50" text-anchor="middle" font-size="5.5" fill="#7D7064">Curated boutique showcase</text>
+          <!-- Filter Pills -->
+          <rect x="14" y="66" width="28" height="11" fill="#2B241E"/>
+          <rect x="46" y="66" width="38" height="11" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <rect x="88" y="66" width="32" height="11" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <rect x="124" y="66" width="34" height="11" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <rect x="162" y="66" width="34" height="11" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="28" y="73.5" text-anchor="middle" font-size="5" fill="#FAF7F2">All</text>
+          <text x="65" y="73.5" text-anchor="middle" font-size="5" fill="#5C5147">New</text>
+          <text x="104" y="73.5" text-anchor="middle" font-size="5" fill="#5C5147">Daily</text>
+          <text x="141" y="73.5" text-anchor="middle" font-size="5" fill="#5C5147">Festive</text>
+          <text x="179" y="73.5" text-anchor="middle" font-size="5" fill="#5C5147">Bridal</text>
+          <!-- 3x2 Product Cards -->
+          <g fill="#E6DACB" stroke="#D8CBBA">
+            <rect x="8" y="84" width="60" height="58"/>
+            <rect x="75" y="84" width="60" height="58"/>
+            <rect x="142" y="84" width="60" height="58"/>
+            <rect x="8" y="150" width="60" height="58"/>
+            <rect x="75" y="150" width="60" height="58"/>
+            <rect x="142" y="150" width="60" height="58"/>
+          </g>
+          <g fill="#FFFFFF">
+            <rect x="8" y="124" width="60" height="18"/>
+            <rect x="75" y="124" width="60" height="18"/>
+            <rect x="142" y="124" width="60" height="18"/>
+            <rect x="8" y="190" width="60" height="18"/>
+            <rect x="75" y="190" width="60" height="18"/>
+            <rect x="142" y="190" width="60" height="18"/>
+          </g>
+          <text x="38" y="135" text-anchor="middle" font-size="5" fill="#9C5A41">Piece + Enquire</text>
+          <text x="105" y="135" text-anchor="middle" font-size="5" fill="#9C5A41">Piece + Enquire</text>
+          <text x="172" y="135" text-anchor="middle" font-size="5" fill="#9C5A41">Piece + Enquire</text>
+          <!-- Modal Callout -->
+          <rect x="6" y="216" width="198" height="20" fill="#FAF7F2" stroke="#9C5A41" stroke-dasharray="3 2"/>
+          <text x="105" y="228" text-anchor="middle" font-size="5.5" fill="#9C5A41">CLICK ANY CARD &rarr; QUICK-ENQUIRY MODAL + WHATSAPP</text>
+          <rect x="6" y="241" width="198" height="18" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="105" y="252" text-anchor="middle" font-size="6" fill="#5C5147">FOOTER</text>
+        </svg>
+        <p class="wf-notes">Interactive category filter bar, 3-column editorial cards with fabric details, and click-to-enquire modal.</p>
+      </div>
+
+      <!-- Gallery WF -->
+      <div class="wf-box">
+        <div class="wf-title">3. Gallery <span>gallery.html</span></div>
+        <svg class="wf-svg" viewBox="0 0 210 265">
+          <rect x="6" y="6" width="198" height="16" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="105" y="17" text-anchor="middle" font-size="6.5" fill="#2B241E" font-weight="600">HEADER NAVIGATION</text>
+          <rect x="6" y="26" width="198" height="32" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="105" y="40" text-anchor="middle" font-size="7.5" fill="#2B241E" font-weight="600">Occasion Wear Gallery</text>
+          <text x="105" y="50" text-anchor="middle" font-size="5.5" fill="#7D7064">Visual lookbook &amp; lightbox</text>
+          <!-- Filter Bar -->
+          <rect x="26" y="65" width="158" height="11" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="105" y="72.5" text-anchor="middle" font-size="5.2" fill="#5C5147">All Looks  |  Wedding  |  Festive  |  Daily  |  Craft</text>
+          <!-- Asymmetric Masonry -->
+          <rect x="8" y="83" width="126" height="52" fill="#E6DACB" stroke="#D8CBBA"/>
+          <text x="71" y="111" text-anchor="middle" font-size="6" fill="#5C5147">WIDE FEATURED LOOK</text>
+          <rect x="140" y="83" width="62" height="52" fill="#E2D4C2" stroke="#D8CBBA"/>
+          <text x="171" y="111" text-anchor="middle" font-size="5.5" fill="#5C5147">BRIDAL</text>
+          <rect x="8" y="141" width="61" height="44" fill="#E2D4C2" stroke="#D8CBBA"/>
+          <rect x="75" y="141" width="60" height="44" fill="#E6DACB" stroke="#D8CBBA"/>
+          <rect x="141" y="141" width="61" height="44" fill="#E2D4C2" stroke="#D8CBBA"/>
+          <rect x="8" y="191" width="194" height="42" fill="#E6DACB" stroke="#D8CBBA"/>
+          <text x="105" y="214" text-anchor="middle" font-size="6" fill="#5C5147">WIDE TEXTILES &amp; CRAFT FRAME + LIGHTBOX VIEWER</text>
+          <rect x="6" y="241" width="198" height="18" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="105" y="252" text-anchor="middle" font-size="6" fill="#5C5147">FOOTER</text>
+        </svg>
+        <p class="wf-notes">Large-format asymmetric photography grid with lookbook filters and fullscreen lightbox enquiry overlay.</p>
+      </div>
+    </div>
+
+    <!-- Wireframe Row 2: About Us & Contact Page -->
+    <div class="wireframe-grid wireframe-grid--two">
+      <!-- About Us WF -->
+      <div class="wf-box">
+        <div class="wf-title">4. About Us <span>about.html</span></div>
+        <svg class="wf-svg" viewBox="0 0 320 175">
+          <rect x="8" y="6" width="304" height="14" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="160" y="15.5" text-anchor="middle" font-size="6.5" fill="#2B241E" font-weight="600">HEADER NAVIGATION</text>
+          <rect x="8" y="24" width="304" height="24" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="160" y="39" text-anchor="middle" font-size="7.5" fill="#2B241E" font-weight="600">Our Story — Rooted in Craft, Curated for Grace</text>
+          <!-- Story Split -->
+          <rect x="8" y="54" width="144" height="46" fill="#E6DACB" stroke="#D8CBBA"/>
+          <text x="80" y="79" text-anchor="middle" font-size="6.5" fill="#5C5147">BOUTIQUE TEXTILES PHOTO</text>
+          <rect x="160" y="54" width="152" height="46" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="170" y="68" font-size="6.5" fill="#2B241E" font-weight="600">Who We Are</text>
+          <rect x="170" y="74" width="130" height="4" fill="#A6998A"/>
+          <rect x="170" y="82" width="118" height="4" fill="#A6998A"/>
+          <rect x="170" y="90" width="96" height="4" fill="#A6998A"/>
+          <!-- 3 Pillars -->
+          <rect x="8" y="106" width="97" height="36" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <rect x="111" y="106" width="98" height="36" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <rect x="215" y="106" width="97" height="36" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="56" y="126" text-anchor="middle" font-size="6" fill="#2B241E">01 Fabric First</text>
+          <text x="160" y="126" text-anchor="middle" font-size="6" fill="#2B241E">02 Curation</text>
+          <text x="263" y="126" text-anchor="middle" font-size="6" fill="#2B241E">03 Personal Care</text>
+          <!-- Footer -->
+          <rect x="8" y="148" width="304" height="20" fill="#2B241E"/>
+          <text x="160" y="160.5" text-anchor="middle" font-size="6" fill="#FAF7F2">IN-STORE OFFERINGS, VISIT CTA &amp; FOOTER</text>
+        </svg>
+        <p class="wf-notes">Brand story split section, three core boutique pillars, in-store offerings list, and warm store visit invitation.</p>
+      </div>
+
+      <!-- Contact WF -->
+      <div class="wf-box">
+        <div class="wf-title">5. Contact &amp; Enquiry <span>contact.html</span></div>
+        <svg class="wf-svg" viewBox="0 0 320 175">
+          <rect x="8" y="6" width="304" height="14" fill="#FFFFFF" stroke="#D8CBBA"/>
+          <text x="160" y="15.5" text-anchor="middle" font-size="6.5" fill="#2B241E" font-weight="600">HEADER NAVIGATION</text>
+          <rect x="8" y="24" width="304" height="24" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="160" y="39" text-anchor="middle" font-size="7.5" fill="#2B241E" font-weight="600">Visit &amp; Enquire — Ahmedi Bazar, Iqbal Complex</text>
+          <!-- Left Info -->
+          <rect x="8" y="54" width="128" height="86" fill="#FAF7F2" stroke="#D8CBBA"/>
+          <text x="16" y="68" font-size="6" fill="#9C5A41" font-weight="600">ADDRESS &amp; MAPS LINK</text>
+          <rect x="16" y="73" width="104" height="4" fill="#A6998A"/>
+          <text x="16" y="92" font-size="6" fill="#9C5A41" font-weight="600">PHONE: +91 92950 40404</text>
+          <rect x="16" y="99" width="90" height="13" fill="#2E6F56"/>
+          <text x="61" y="108" text-anchor="middle" font-size="5.5" fill="#FFFFFF">WhatsApp Direct Button</text>
+          <text x="16" y="128" font-size="6" fill="#5C5147">Store Hours (Mon–Sun)</text>
+          <!-- Right Form -->
+          <rect x="144" y="54" width="168" height="86" fill="#FFFFFF" stroke="#CBBCA9"/>
+          <text x="154" y="66" font-size="6.5" fill="#2B241E" font-weight="600">ENQUIRY FORM</text>
+          <rect x="154" y="72" width="70" height="11" fill="#FAF7F2" stroke="#D8CBBA"/>
+          <rect x="230" y="72" width="72" height="11" fill="#FAF7F2" stroke="#D8CBBA"/>
+          <rect x="154" y="88" width="148" height="11" fill="#FAF7F2" stroke="#D8CBBA"/>
+          <rect x="154" y="104" width="148" height="16" fill="#FAF7F2" stroke="#D8CBBA"/>
+          <rect x="154" y="124" width="78" height="11" fill="#2B241E"/>
+          <text x="193" y="131.5" text-anchor="middle" font-size="5.5" fill="#FAF7F2">Prepare &rarr; WhatsApp</text>
+          <!-- FAQ + Footer -->
+          <rect x="8" y="146" width="304" height="22" fill="#F2EBE0" stroke="#D8CBBA"/>
+          <text x="160" y="159" text-anchor="middle" font-size="6" fill="#5C5147">INTERACTIVE BOUTIQUE FAQs &amp; FOOTER</text>
+        </svg>
+        <p class="wf-notes">Two-column layout pairing boutique location, Google Maps, phone/WhatsApp, and validated enquiry form + FAQs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submission Details Box -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Project Submission Summary</h2>
+    </div>
+    <div class="submission-box">
+      <div class="submission-row">
+        <strong>Business Represented</strong>
+        <span>Anokhi Designer — Ahmedi Bazar, Iqbal Complex, Barkatpura (+91 92950 40404)</span>
+      </div>
+      <div class="submission-row">
+        <strong>Deliverables Included</strong>
+        <span>Multi-page Responsive Website (HTML/CSS/JS), Summary Document (PDF), Digital Wireframes</span>
+      </div>
+      <div class="submission-row">
+        <strong>Quality Verification</strong>
+        <span>Verified across desktop &amp; mobile viewports; all navigation links, filters, lightbox modals, WhatsApp links, and enquiry form states tested.</span>
+      </div>
+      <div class="submission-row">
+        <strong>Live Website URL</strong>
+        <span><a href="https://achampetkarmehersamhitha-ux.github.io/anokhi-designer/" style="color: #9C5A41; text-decoration: none;">https://achampetkarmehersamhitha-ux.github.io/anokhi-designer/</a></span>
+      </div>
+      <div class="submission-row">
+        <strong>GitHub Repository URL</strong>
+        <span><a href="https://github.com/achampetkarmehersamhitha-ux/anokhi-designer" style="color: #9C5A41; text-decoration: none;">https://github.com/achampetkarmehersamhitha-ux/anokhi-designer</a></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <span>Anokhi Designer &middot; Local Business Website Summary &amp; Wireframe Document</span>
+    <span>Prepared for Assignment Submission</span>
+  </footer>
+</body>
+</html>
